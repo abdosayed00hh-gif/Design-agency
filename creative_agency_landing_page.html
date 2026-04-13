@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ed;
+    --accent: #c8a96e;
+    --accent2: #e8d5b0;
+    --text-muted: #8a8278;
+    --card-bg: #141414;
+  }
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,169,110,0.15);
+  }
+  .logo {
+    font-size: 1.4rem; font-weight: 900; letter-spacing: 3px;
+    color: var(--accent); text-transform: uppercase;
+  }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul li a {
+    color: var(--white); text-decoration: none; font-size: 0.9rem;
+    font-weight: 400; letter-spacing: 1px; transition: color 0.3s;
+  }
+  nav ul li a:hover { color: var(--accent); }
+  .nav-cta {
+    border: 1px solid var(--accent); padding: 0.5rem 1.5rem;
+    color: var(--accent) !important; border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--accent); color: var(--black) !important; }
+
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(200,169,110,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(200,169,110,0.05) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(200,169,110,0.5) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(200,169,110,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-tag {
+    display: inline-block; font-size: 0.75rem; letter-spacing: 4px;
+    color: var(--accent); border: 1px solid rgba(200,169,110,0.4);
+    padding: 0.4rem 1rem; margin-bottom: 2rem; border-radius: 2px;
+    text-transform: uppercase; font-family: 'Tajawal', sans-serif;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 900;
+    line-height: 1.05; margin-bottom: 1.5rem; letter-spacing: -1px;
+  }
+  .hero h1 .line2 { color: var(--accent); font-weight: 300; font-style: italic; }
+  .hero p {
+    font-size: 1.15rem; color: var(--text-muted); line-height: 1.8;
+    max-width: 540px; margin-bottom: 3rem; font-family: 'Tajawal', sans-serif; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: var(--black);
+    border: none; padding: 1rem 2.5rem; font-size: 1rem;
+    font-weight: 700; cursor: pointer; border-radius: 2px;
+    font-family: 'Cairo', sans-serif; letter-spacing: 1px;
+    transition: all 0.3s; text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2); padding: 1rem 2.5rem;
+    font-size: 1rem; font-weight: 400; cursor: pointer; border-radius: 2px;
+    font-family: 'Cairo', sans-serif; transition: all 0.3s; text-decoration: none;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    position: absolute; left: 4rem; bottom: 4rem;
+    display: flex; gap: 4rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 2.5rem; font-weight: 900; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 2px; margin-top: 0.3rem; font-family: 'Tajawal', sans-serif; }
+
+  .marquee-section {
+    padding: 2rem 0;
+    border-top: 1px solid rgba(200,169,110,0.15);
+    border-bottom: 1px solid rgba(200,169,110,0.15);
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 4rem; width: max-content;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--text-muted); white-space: nowrap; font-family: 'Tajawal', sans-serif;
+  }
+  .marquee-dot { color: var(--accent); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 5px; color: var(--accent);
+    text-transform: uppercase; margin-bottom: 1rem;
+    font-family: 'Tajawal', sans-serif;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1.5rem;
+  }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px; background: rgba(200,169,110,0.1); margin-top: 4rem;
+  }
+  .service-card {
+    background: var(--black); padding: 2.5rem;
+    transition: background 0.4s; cursor: default;
+  }
+  .service-card:hover { background: var(--card-bg); }
+  .service-num {
+    font-size: 3rem; font-weight: 900; color: rgba(200,169,110,0.15);
+    line-height: 1; margin-bottom: 1.5rem; font-family: 'Tajawal', sans-serif;
+  }
+  .service-card:hover .service-num { color: rgba(200,169,110,0.35); }
+  .service-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; }
+  .service-card p { color: var(--text-muted); line-height: 1.7; font-family: 'Tajawal', sans-serif; font-weight: 300; }
+  .service-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+  .works-section { background: var(--card-bg); }
+  .works-grid {
+    display: grid; grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto; gap: 1.5rem; margin-top: 3rem;
+  }
+  .work-item {
+    border-radius: 4px; overflow: hidden; position: relative;
+    cursor: pointer;
+  }
+  .work-item:first-child { grid-row: span 2; }
+  .work-thumb {
+    width: 100%; height: 100%; min-height: 220px;
+    display: flex; align-items: flex-end; padding: 1.5rem;
+    transition: transform 0.5s;
+  }
+  .work-item:hover .work-thumb { transform: scale(1.02); }
+  .work-1 { background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 50%, #1a0a2e 100%); }
+  .work-2 { background: linear-gradient(135deg, #0a1a0a 0%, #1a3a1a 100%); }
+  .work-3 { background: linear-gradient(135deg, #1a0a0a 0%, #3a1010 100%); }
+  .work-tag {
+    display: inline-block; font-size: 0.7rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--accent);
+    border: 1px solid rgba(200,169,110,0.3); padding: 0.3rem 0.8rem;
+    border-radius: 2px; margin-bottom: 0.5rem;
+  }
+  .work-title { font-size: 1.2rem; font-weight: 700; }
+
+  .testimonial-section { text-align: center; }
+  .testimonial-section .section-label { text-align: center; }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem; margin-top: 3rem; text-align: right;
+  }
+  .testimonial-card {
+    background: var(--card-bg); border: 1px solid rgba(200,169,110,0.1);
+    padding: 2rem; border-radius: 4px;
+  }
+  .testimonial-stars { color: var(--accent); margin-bottom: 1rem; font-size: 1rem; }
+  .testimonial-text {
+    font-family: 'Tajawal', sans-serif; font-weight: 300;
+    color: var(--white); line-height: 1.8; margin-bottom: 1.5rem; font-size: 0.95rem;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--text-muted));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem; color: var(--black);
+  }
+  .author-name { font-weight: 600; font-size: 0.95rem; }
+  .author-role { font-size: 0.8rem; color: var(--text-muted); font-family: 'Tajawal', sans-serif; }
+
+  .cta-section {
+    background: var(--accent); color: var(--black);
+    text-align: center; padding: 6rem 4rem;
+  }
+  .cta-section .section-label { color: rgba(10,10,10,0.5); }
+  .cta-section .section-title { color: var(--black); }
+  .cta-section p { color: rgba(10,10,10,0.7); font-family: 'Tajawal', sans-serif; font-size: 1.1rem; margin-bottom: 2.5rem; }
+  .btn-dark {
+    background: var(--black); color: var(--white);
+    border: none; padding: 1rem 3rem; font-size: 1rem;
+    font-weight: 700; cursor: pointer; border-radius: 2px;
+    font-family: 'Cairo', sans-serif; letter-spacing: 1px;
+    transition: all 0.3s;
+  }
+  .btn-dark:hover { background: #1a1a1a; transform: translateY(-2px); }
+
+  footer {
+    padding: 3rem 4rem; border-top: 1px solid rgba(200,169,110,0.15);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+  }
+  .footer-logo { font-size: 1.2rem; font-weight: 900; color: var(--accent); letter-spacing: 3px; }
+  .footer-copy { color: var(--text-muted); font-size: 0.85rem; font-family: 'Tajawal', sans-serif; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { padding: 7rem 1.5rem 6rem; }
+    .hero-stats { left: 1.5rem; gap: 2rem; }
+    section { padding: 4rem 1.5rem; }
+    .works-grid { grid-template-columns: 1fr; }
+    .work-item:first-child { grid-row: auto; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">إبداع</div>
+  <ul>
+    <li><a href="#">خدماتنا</a></li>
+    <li><a href="#">أعمالنا</a></li>
+    <li><a href="#">من نحن</a></li>
+    <li><a href="#" class="nav-cta">تواصل معنا</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <span class="hero-tag">وكالة تصميم إبداعية ✦ القاهرة</span>
+    <h1>
+      نصنع<br>
+      <span class="line2">تجارب لا تُنسى</span>
+    </h1>
+    <p>نجمع بين الفن والتكنولوجيا لنبني هويات بصرية استثنائية ومواقع رقمية تترك أثراً في عقول عملائك</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">ابدأ مشروعك</a>
+      <a href="#" class="btn-ghost">اكتشف أعمالنا</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">+١٢٠</div>
+      <div class="stat-label">مشروع منجز</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">٨</div>
+      <div class="stat-label">سنوات خبرة</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">٩٨٪</div>
+      <div class="stat-label">رضا العملاء</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">هوية بصرية</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">تصميم مواقع</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">تطبيقات موبايل</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">تسويق رقمي</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">استراتيجية العلامة</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">تجربة المستخدم</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">هوية بصرية</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">تصميم مواقع</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">تطبيقات موبايل</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">تسويق رقمي</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">استراتيجية العلامة</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">تجربة المستخدم</span>
+    <span class="marquee-item marquee-dot">✦</span>
+  </div>
+</div>
+
+<section>
+  <div class="section-label">✦ ما نقدمه</div>
+  <h2 class="section-title">خدماتنا الإبداعية</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">٠١</div>
+      <h3>الهوية البصرية</h3>
+      <p>نبني علامات تجارية قوية تعكس شخصية شركتك وتميزها في السوق بأسلوب احترافي فريد</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">٠٢</div>
+      <h3>تصميم المواقع</h3>
+      <p>مواقع سريعة وجذابة تحول الزوار إلى عملاء وتمنح علامتك حضوراً رقمياً لافتاً</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">٠٣</div>
+      <h3>تطبيقات الموبايل</h3>
+      <p>تطبيقات iOS وAndroid بتجربة مستخدم سلسة ومتعة بصرية تجعل عملاءك يعودون دائماً</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">٠٤</div>
+      <h3>التسويق الرقمي</h3>
+      <p>استراتيجيات تسويقية مبنية على البيانات تضخ عملاء جدد وترفع مبيعاتك بشكل ملموس</p>
+    </div>
+  </div>
+</section>
+
+<section class="works-section">
+  <div class="section-label">✦ معرض أعمالنا</div>
+  <h2 class="section-title">مشاريع مختارة</h2>
+  <div class="works-grid">
+    <div class="work-item">
+      <div class="work-thumb work-1" style="min-height: 480px;">
+        <div>
+          <div class="work-tag">هوية بصرية</div>
+          <div class="work-title">علامة لوكس للعطور</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-item">
+      <div class="work-thumb work-2">
+        <div>
+          <div class="work-tag">موقع إلكتروني</div>
+          <div class="work-title">منصة تك ستارت</div>
+        </div>
+      </div>
+    </div>
+    <div class="work-item">
+      <div class="work-thumb work-3">
+        <div>
+          <div class="work-tag">تطبيق موبايل</div>
+          <div class="work-title">تطبيق فيريش فود</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial-section">
+  <div class="section-label">✦ آراء عملائنا</div>
+  <h2 class="section-title">ماذا يقولون عنا</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">«فريق إبداع غيّر شكل علامتنا التجارية بالكامل. النتائج تجاوزت توقعاتنا، وتضاعف معدل تحويل زوار الموقع إلى عملاء ثلاثة أضعاف!»</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">أم</div>
+        <div>
+          <div class="author-name">أحمد منصور</div>
+          <div class="author-role">المدير التنفيذي، شركة نوفا</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">«من أفضل التعاونات في مسيرتي المهنية. يفهمون الرؤية ويُحوّلونها إلى واقع بصري مذهل في وقت قياسي وبجودة عالية جداً.»</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">سر</div>
+        <div>
+          <div class="author-name">سارة رضا</div>
+          <div class="author-role">مؤسسة، بلوم فاشون</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">«الموقع الذي صمّموه لنا رفع مبيعاتنا الأونلاين بنسبة ٧٠٪ في الشهر الأول. الاستثمار كان يستحق كل قرش بلا شك.»</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">كع</div>
+        <div>
+          <div class="author-name">كريم عامر</div>
+          <div class="author-role">مؤسس، ديلي ماركت</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="section-label">✦ ابدأ الآن</div>
+  <h2 class="section-title">مستعد لتحويل فكرتك إلى واقع؟</h2>
+  <p>تواصل معنا اليوم واحصل على استشارة مجانية لمشروعك</p>
+  <button class="btn-dark" onclick="sendPrompt('أريد أن أعمل ويب سايت مميز، كيف نبدأ؟')">ابدأ مشروعك الآن ↗</button>
+</section>
+
+<footer>
+  <div class="footer-logo">إبداع</div>
+  <div class="footer-links">
+    <a href="#">الخصوصية</a>
+    <a href="#">الشروط</a>
+    <a href="#">تواصل</a>
+  </div>
+  <div class="footer-copy">© ٢٠٢٦ وكالة إبداع. جميع الحقوق محفوظة.</div>
+</footer>
+
+</body>
+</html>
